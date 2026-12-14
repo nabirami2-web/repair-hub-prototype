@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair Hub – lo-fi prototype (KEA studieprojekt)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#f4f4f2;line-height:1.45}
+.banner{position:sticky;top:0;z-index:10;background:#fff3b0;border-bottom:2px solid #c9a800;padding:8px 14px;text-align:center;font-size:14px;font-weight:bold}
+header.top{background:#fff;border-bottom:1px solid #ccc;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header.top .brand{font-weight:bold;font-size:18px;text-decoration:none;color:#222}
+nav a{margin-right:6px;padding:6px 10px;border:1px solid #999;border-radius:4px;text-decoration:none;color:#222;font-size:14px;background:#fafafa}
+nav a:hover{background:#e8e8e8}
+main{max-width:900px;margin:0 auto;padding:20px}
+.screen{display:none}
+.screen:target{display:block}
+body:not(:has(.screen:target)) #home{display:block}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:18px;margin:22px 0 8px}
+.role{display:inline-block;background:#222;color:#fff;font-size:12px;padding:3px 8px;border-radius:3px;margin-bottom:8px}
+.card{background:#fff;border:2px solid #888;border-radius:6px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.btn{display:inline-block;padding:9px 16px;border:2px solid #222;border-radius:4px;background:#fff;color:#222;text-decoration:none;font-weight:bold;margin:6px 6px 0 0}
+.btn.primary{background:#222;color:#fff}
+.btn:hover{opacity:.8}
+.muted{color:#666;font-size:14px}
+.steps{list-style:none;padding:0;margin:10px 0}
+.steps li{padding:8px 10px 8px 34px;position:relative;border-left:3px solid #bbb;margin-left:10px}
+.steps li:before{content:"";position:absolute;left:-10px;top:10px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #888}
+.steps li.done:before{background:#2e7d32;border-color:#2e7d32}
+.steps li.now:before{background:#f9a825;border-color:#f9a825}
+.steps li.now{font-weight:bold}
+.steps li.todo{color:#888}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid #bbb;padding:8px;text-align:left;font-size:14px}
+th{background:#e9e9e9}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;border:1px solid #888;background:#eee}
+.tag.g{background:#c8e6c9}.tag.y{background:#fff0b3}.tag.r{background:#ffcdd2}
+.field{border:1px dashed #888;background:#fafafa;padding:8px 10px;margin:6px 0;border-radius:4px;font-size:14px}
+.field b{display:block;font-size:12px;color:#666;font-weight:normal}
+.bar{display:flex;height:34px;margin:6px 0;font-size:12px;color:#fff}
+.bar span{display:flex;align-items:center;justify-content:center;border-right:1px solid #fff}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+.note{border-left:4px solid #1565c0;background:#e3f2fd;padding:8px 12px;font-size:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="banner">Studieprojekt (KEA) – prototype med fiktive data. Ikke tilknyttet VEO.</div>
+<header class="top">
+  <a class="brand" href="#home">Repair Hub <span class="muted">(arbejdstitel)</span></a>
+  <nav>
+    <a href="#k1">Kunde (Maria)</a>
+    <a href="#s1">Kundesupport (Jonas)</a>
+    <a href="#v1">Værksted</a>
+    <a href="#sammenlign">Før / efter</a>
+  </nav>
+</header>
+<main>
+
+<section class="screen" id="home">
+  <h1>Repair Hub – én fælles repair-sag</h1>
+  <p>Lo-fi prototype til eksamensopgaven om processen "Camera Repair &amp; Replace". I dag venter kunden 10-15 dage på et virkende kamera, selvom selve reparationen tager 1-5 dage. I Repair Hub ser kunden, kundesupporten og værkstedet den samme sag – hver i sin visning.</p>
+  <div class="grid">
+    <div class="card"><span class="role">KUNDE</span><h2>Maria, FC Eksempel U13</h2><p class="muted">Følger sin sag, får fragtlabel og ser status.</p><a class="btn primary" href="#k1">Åbn kundevisning</a></div>
+    <div class="card"><span class="role">KUNDESUPPORT</span><h2>Jonas</h2><p class="muted">Ser alle sager og næste handling på ét sted.</p><a class="btn primary" href="#s1">Åbn supportvisning</a></div>
+    <div class="card"><span class="role">VÆRKSTED</span><h2>Værkstedet</h2><p class="muted">Modtager, reparerer og sender retur.</p><a class="btn primary" href="#v1">Åbn værkstedsvisning</a></div>
+  </div>
+  <p><a class="btn" href="#sammenlign">Sammenlign: i dag vs. Repair Hub</a></p>
+  <div class="note">Alle knapper navigerer kun mellem skærme. Der er ingen login, betaling eller formularer, og der sendes eller gemmes ingen data.</div>
+</section>
+
+<!-- KUNDE -->
+<section class="screen" id="k1">
+  <span class="role">KUNDE</span>
+  <h1>Hej Maria – dine kameraer</h1>
+  <p class="muted">FC Eksempel U13</p>
+  <div class="card">
+    <h2>Sag RH-1042 · Kamera (fiktiv model)</h2>
+    <p>Status: <span class="tag y">Under reparation</span> · Forventet retur: 2 hverdage</p>
+    <a class="btn primary" href="#k3">Se sagens forløb</a>
+  </div>
+  <div class="card">
+    <h2>Kamera virker ikke?</h2>
+    <p class="muted">Start en ny repair-sag. Du behøver ikke kontakte support først.</p>
+    <a class="btn" href="#k2">Anmeld defekt kamera</a>
+  </div>
+</section>
+
+<section class="screen" id="k2">
+  <span class="role">KUNDE</span>
+  <h1>Anmeld defekt kamera</h1>
+  <p class="muted">Trin 1 af 2 · Eksempelvisning – felterne er kun illustration</p>
+  <div class="card">
+    <div class="field"><b>Kamera</b>Kamera (fiktiv model) · serienr. DEMO-0001</div>
+    <div class="field"><b>Hvad er der galt?</b>Billedet fryser under kamp</div>
+    <div class="field"><b>Billede / video af fejlen</b>fejl_demo.jpg (eksempel)</div>
+    <div class="note">Repair Hub tjekker automatisk garanti og kundeoplysninger, så supporten ikke skal slå op i flere systemer.</div>
+    <a class="btn primary" href="#k4">Opret repair-sag</a>
+    <a class="btn" href="#k1">Annuller</a>
+  </div>
+</section>
+
+<section class="screen" id="k3">
+  <span class="role">KUNDE</span>
+  <h1>Sag RH-1042 – forløb</h1>
+  <div class="card">
+    <ul class="steps">
+      <li class="done">Sag oprettet · dag 0</li>
+      <li class="done">Fragtlabel sendt til Maria · dag 0</li>
+      <li class="done">Kamera afleveret til fragtpartner · dag 1</li>
+      <li class="done">Modtaget på værksted · dag 3</li>
+      <li class="now">Under reparation · dag 4</li>
+      <li class="todo">Sendt retur til Maria</li>
+      <li class="todo">Afsluttet</li>
+    </ul>
+    <p class="muted">Du får besked, når kameraet er på vej retur. Du behøver ikke ringe.</p>
+    <a class="btn" href="#k1">Tilbage</a>
+    <a class="btn" href="#k5">Se afsluttet sag (eksempel)</a>
+  </div>
+</section>
+
+<section class="screen" id="k4">
+  <span class="role">KUNDE</span>
+  <h1>Din sag er oprettet</h1>
+  <div class="card">
+    <p><b>Sag RH-1042</b> er oprettet. Fragtlabel er klar.</p>
+    <div class="field"><b>Fragtlabel (eksempel)</b>DEMO-LABEL-0001 – print og sæt på pakken</div>
+    <a class="btn primary" href="#k3">Følg sagen</a>
+    <a class="btn" href="#k1">Til forsiden</a>
+  </div>
+</section>
+
+<section class="screen" id="k5">
+  <span class="role">KUNDE</span>
+  <h1>Sag RH-1042 afsluttet</h1>
+  <div class="card">
+    <p>Dit kamera er repareret og leveret. Samlet tid: <b>6 dage</b> (eksempel).</p>
+    <p class="muted">Faktura og garantiinfo ligger i sagen.</p>
+    <a class="btn" href="#k1">Til forsiden</a>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="screen" id="s1">
+  <span class="role">KUNDESUPPORT</span>
+  <h1>Hej Jonas – åbne repair-sager</h1>
+  <table>
+    <tr><th>Sag</th><th>Kunde</th><th>Status</th><th>Næste handling</th><th></th></tr>
+    <tr><td>RH-1042</td><td>Maria, FC Eksempel U13</td><td><span class="tag y">Under reparation</span></td><td>Ingen – afventer værksted</td><td><a class="btn" href="#s2">Åbn</a></td></tr>
+    <tr><td>RH-1043</td><td>Kunde B (fiktiv)</td><td><span class="tag r">Afventer kunde</span></td><td>Påmind om fragtlabel</td><td><a class="btn" href="#s3">Åbn</a></td></tr>
+    <tr><td>RH-1044</td><td>Kunde C (fiktiv)</td><td><span class="tag g">Sendt retur</span></td><td>Ingen</td><td><a class="btn" href="#s3">Åbn</a></td></tr>
+  </table>
+  <p class="muted">Ingen skift mellem separate systemer – alt står i samme sag.</p>
+</section>
+
+<section class="screen" id="s2">
+  <span class="role">KUNDESUPPORT</span>
+  <h1>Sag RH-1042 – Maria, FC Eksempel U13</h1>
+  <div class="grid">
+    <div class="card"><h2>Kunde &amp; garanti</h2><p>Maria · FC Eksempel U13<br>Garanti: aktiv (eksempel)<br>Kamera: serienr. DEMO-0001</p></div>
+    <div class="card"><h2>Forløb</h2>
+      <ul class="steps"><li class="done">Sag oprettet</li><li class="done">Modtaget på værksted</li><li class="now">Under reparation</li><li class="todo">Retur</li></ul></div>
+  </div>
+  <div class="card"><h2>Support-handlinger</h2>
+    <a class="btn" href="#s2">Skriv besked til kunde</a>
+    <a class="btn" href="#s2">Tilføj intern note</a>
+    <a class="btn" href="#s1">Tilbage til sagsliste</a>
+    <p class="muted">Eksempel: knapperne her gør ikke noget – de viser blot, hvilke handlinger supporten får.</p>
+  </div>
+</section>
+
+<section class="screen" id="s3">
+  <span class="role">KUNDESUPPORT</span>
+  <h1>Sagsvisning (eksempel)</h1>
+  <div class="card"><p>Denne skærm ligner sag RH-1042, men med anden status og anden anbefalet handling. Den er ikke udbygget i prototypen.</p><a class="btn" href="#s1">Tilbage til sagsliste</a></div>
+</section>
+
+<!-- VÆRKSTED -->
+<section class="screen" id="v1">
+  <span class="role">VÆRKSTED</span>
+  <h1>Værksted – dagens sager</h1>
+  <table>
+    <tr><th>Sag</th><th>Kamera</th><th>Fejl (fra kunden)</th><th>Status</th><th></th></tr>
+    <tr><td>RH-1042</td><td>Kamera (fiktiv model)</td><td>Billedet fryser</td><td><span class="tag y">Under reparation</span></td><td><a class="btn" href="#v2">Åbn</a></td></tr>
+    <tr><td>RH-1045</td><td>Kamera (fiktiv model)</td><td>Tænder ikke</td><td><span class="tag">Ankommer i morgen</span></td><td><a class="btn" href="#v3">Åbn</a></td></tr>
+  </table>
+  <p class="muted">Værkstedet ser fejlbeskrivelse og billeder fra kunden, så forløbet kan starte uden at spørge support.</p>
+</section>
+
+<section class="screen" id="v2">
+  <span class="role">VÆRKSTED</span>
+  <h1>Sag RH-1042 – reparation</h1>
+  <div class="card">
+    <div class="field"><b>Fejl (fra kunden)</b>Billedet fryser under kamp</div>
+    <div class="field"><b>Garanti</b>Aktiv (eksempel) – ingen betaling nødvendig</div>
+    <p>Næste trin:</p>
+    <a class="btn primary" href="#v4">Markér som repareret</a>
+    <a class="btn" href="#v1">Tilbage</a>
+  </div>
+</section>
+
+<section class="screen" id="v3">
+  <span class="role">VÆRKSTED</span>
+  <h1>Sagsvisning (eksempel)</h1>
+  <div class="card"><p>Ikke udbygget i prototypen.</p><a class="btn" href="#v1">Tilbage</a></div>
+</section>
+
+<section class="screen" id="v4">
+  <span class="role">VÆRKSTED</span>
+  <h1>Sag RH-1042 – klar til retur</h1>
+  <div class="card">
+    <p>Status er opdateret. Kunden og supporten ser det med det samme – ingen manuel overlevering.</p>
+    <div class="field"><b>Returfragt (eksempel)</b>DEMO-RETUR-0001</div>
+    <a class="btn primary" href="#k5">Se resultatet hos kunden</a>
+    <a class="btn" href="#v1">Til dagens sager</a>
+  </div>
+</section>
+
+<!-- SAMMENLIGN -->
+<section class="screen" id="sammenlign">
+  <h1>I dag vs. Repair Hub</h1>
+  <p class="muted">Illustration med eksempeltal fra casen: 10-15 dage i dag, hvor selve reparationen kun tager 1-5 dage.</p>
+  <div class="card">
+    <h2>I dag (manuelle trin og overleveringer)</h2>
+    <div class="bar"><span style="width:20%;background:#8d6e63">Support</span><span style="width:20%;background:#8d6e63">Skift mellem systemer</span><span style="width:20%;background:#8d6e63">Fragt</span><span style="width:20%;background:#2e7d32">Reparation</span><span style="width:20%;background:#8d6e63">Fakturering/retur</span></div>
+    <p class="muted">Cirka 10-15 dage</p>
+  </div>
+  <div class="card">
+    <h2>Med Repair Hub (én fælles sag)</h2>
+    <div class="bar"><span style="width:15%;background:#1565c0">Oprettet</span><span style="width:20%;background:#1565c0">Fragt</span><span style="width:35%;background:#2e7d32">Reparation</span><span style="width:20%;background:#1565c0">Retur</span></div>
+    <p class="muted">Mål: markant kortere, fordi trinene sker automatisk i samme sag (eksempeltal – ikke en måling).</p>
+  </div>
+  <a class="btn" href="#home">Til forsiden</a>
+</section>
+
+</main>
+<footer>Studieprojekt (KEA) – prototype med fiktive data. Ikke tilknyttet VEO.</footer>
+</body>
+</html>
