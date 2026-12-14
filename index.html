@@ -5,44 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repair Hub – lo-fi prototype (EK studieprojekt)</title>
 <style>
+:root{--ink:#14202b;--bg:#eef2f1;--accent:#1fa463;--accent-d:#157a49;--line:#d3dcd9;--warn:#f2b632}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#f4f4f2;line-height:1.45}
-.banner{position:sticky;top:0;z-index:10;background:#fff3b0;border-bottom:2px solid #c9a800;padding:8px 14px;text-align:center;font-size:14px;font-weight:bold}
-header.top{background:#fff;border-bottom:1px solid #ccc;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-header.top .brand{font-weight:bold;font-size:18px;text-decoration:none;color:#222}
-nav a{margin-right:6px;padding:6px 10px;border:1px solid #999;border-radius:4px;text-decoration:none;color:#222;font-size:14px;background:#fafafa}
-nav a:hover{background:#e8e8e8}
-main{max-width:900px;margin:0 auto;padding:20px}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.banner{position:sticky;top:0;z-index:10;background:#fff3b0;border-bottom:2px solid #c9a800;padding:8px 14px;text-align:center;font-size:14px;font-weight:bold;color:#222}
+header.top{background:var(--ink);color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header.top .brand{font-weight:800;font-size:20px;text-decoration:none;color:#fff;letter-spacing:.3px}
+header.top .brand:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-right:8px}
+header.top .brand .muted{color:#9fb3bd}
+nav a{margin-right:6px;padding:7px 14px;border-radius:999px;text-decoration:none;color:#fff;font-size:14px;background:rgba(255,255,255,.1)}
+nav a:hover{background:var(--accent)}
+main{max-width:940px;margin:0 auto;padding:24px 20px}
 .screen{display:none}
 .screen:target{display:block}
 body:not(:has(.screen:target)) #home{display:block}
-h1{font-size:24px;margin:0 0 6px}
-h2{font-size:18px;margin:22px 0 8px}
-.role{display:inline-block;background:#222;color:#fff;font-size:12px;padding:3px 8px;border-radius:3px;margin-bottom:8px}
-.card{background:#fff;border:2px solid #888;border-radius:6px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.btn{display:inline-block;padding:9px 16px;border:2px solid #222;border-radius:4px;background:#fff;color:#222;text-decoration:none;font-weight:bold;margin:6px 6px 0 0}
-.btn.primary{background:#222;color:#fff}
-.btn:hover{opacity:.8}
-.muted{color:#666;font-size:14px}
+h1{font-size:28px;margin:0 0 6px;font-weight:800}
+h2{font-size:18px;margin:18px 0 8px}
+.role{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.8px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 2px 8px rgba(20,32,43,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.btn{display:inline-block;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;margin:8px 8px 0 0;transition:.15s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(20,32,43,.2)}
+.muted{color:#5d6f78;font-size:14px}
 .steps{list-style:none;padding:0;margin:10px 0}
-.steps li{padding:8px 10px 8px 34px;position:relative;border-left:3px solid #bbb;margin-left:10px}
-.steps li:before{content:"";position:absolute;left:-10px;top:10px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #888}
-.steps li.done:before{background:#2e7d32;border-color:#2e7d32}
-.steps li.now:before{background:#f9a825;border-color:#f9a825}
-.steps li.now{font-weight:bold}
-.steps li.todo{color:#888}
-table{width:100%;border-collapse:collapse;background:#fff}
-th,td{border:1px solid #bbb;padding:8px;text-align:left;font-size:14px}
-th{background:#e9e9e9}
-.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;border:1px solid #888;background:#eee}
-.tag.g{background:#c8e6c9}.tag.y{background:#fff0b3}.tag.r{background:#ffcdd2}
-.field{border:1px dashed #888;background:#fafafa;padding:8px 10px;margin:6px 0;border-radius:4px;font-size:14px}
-.field b{display:block;font-size:12px;color:#666;font-weight:normal}
-.bar{display:flex;height:34px;margin:6px 0;font-size:12px;color:#fff}
-.bar span{display:flex;align-items:center;justify-content:center;border-right:1px solid #fff}
-footer{text-align:center;color:#777;font-size:12px;padding:20px}
-.note{border-left:4px solid #1565c0;background:#e3f2fd;padding:8px 12px;font-size:14px;margin:10px 0}
+.steps li{padding:9px 10px 9px 36px;position:relative;border-left:3px solid var(--line);margin-left:10px}
+.steps li:before{content:"";position:absolute;left:-11px;top:11px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #9fb0b8}
+.steps li.done:before{background:var(--accent);border-color:var(--accent);content:"✓";color:#fff;font-size:12px;text-align:center;line-height:14px}
+.steps li.done{border-left-color:var(--accent)}
+.steps li.now:before{background:var(--warn);border-color:var(--warn)}
+.steps li.now{font-weight:700}
+.steps li.todo{color:#8a99a1}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:11px;text-align:left;font-size:14px}
+th{background:var(--ink);color:#fff;font-weight:600}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e4eaed}
+.tag.g{background:#c9efd9;color:#0d5a34}.tag.y{background:#fdecb8;color:#7a5600}.tag.r{background:#fbd0d0;color:#8a1c1c}
+.field{border:1px dashed #9fb0b8;background:#f7faf9;padding:10px 12px;margin:8px 0;border-radius:10px;font-size:14px}
+.field b{display:block;font-size:12px;color:#5d6f78;font-weight:600}
+.bar{display:flex;height:38px;margin:8px 0;font-size:12px;color:#fff;border-radius:10px;overflow:hidden}
+.bar span{display:flex;align-items:center;justify-content:center;border-right:1px solid #fff;text-align:center;padding:0 4px}
+footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
+.note{border-left:4px solid var(--accent);background:#e3f5ec;padding:10px 14px;font-size:14px;margin:12px 0;border-radius:0 10px 10px 0}
+@media (max-width:600px){h1{font-size:22px}th,td{padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -223,12 +229,12 @@ footer{text-align:center;color:#777;font-size:12px;padding:20px}
   <p class="muted">Illustration med eksempeltal fra casen: 10-15 dage i dag, hvor selve reparationen kun tager 1-5 dage.</p>
   <div class="card">
     <h2>I dag (manuelle trin og overleveringer)</h2>
-    <div class="bar"><span style="width:20%;background:#8d6e63">Support</span><span style="width:20%;background:#8d6e63">Skift mellem systemer</span><span style="width:20%;background:#8d6e63">Fragt</span><span style="width:20%;background:#2e7d32">Reparation</span><span style="width:20%;background:#8d6e63">Fakturering/retur</span></div>
+    <div class="bar"><span style="width:20%;background:#78909c">Support</span><span style="width:20%;background:#78909c">Skift mellem systemer</span><span style="width:20%;background:#78909c">Fragt</span><span style="width:20%;background:#1fa463">Reparation</span><span style="width:20%;background:#78909c">Fakturering/retur</span></div>
     <p class="muted">Cirka 10-15 dage</p>
   </div>
   <div class="card">
     <h2>Med Repair Hub (én fælles sag)</h2>
-    <div class="bar"><span style="width:15%;background:#1565c0">Oprettet</span><span style="width:20%;background:#1565c0">Fragt</span><span style="width:35%;background:#2e7d32">Reparation</span><span style="width:20%;background:#1565c0">Retur</span></div>
+    <div class="bar"><span style="width:15%;background:#14202b">Oprettet</span><span style="width:20%;background:#14202b">Fragt</span><span style="width:35%;background:#1fa463">Reparation</span><span style="width:20%;background:#14202b">Retur</span></div>
     <p class="muted">Mål: markant kortere, fordi trinene sker automatisk i samme sag (eksempeltal – ikke en måling).</p>
   </div>
   <a class="btn" href="#home">Til forsiden</a>
