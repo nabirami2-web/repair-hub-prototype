@@ -1,2 +1,2 @@
 # repair-hub-prototype
-Studieprojekt (KEA) - klikbar lo-fi prototype med fiktive data. Ikke tilknyttet VEO.
+Studieprojekt (EK) - klikbar lo-fi prototype med fiktive data. Ikke tilknyttet VEO.
