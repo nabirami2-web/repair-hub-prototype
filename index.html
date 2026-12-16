@@ -13,7 +13,6 @@ body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink)
 header.top{background:var(--ink);color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 header.top .brand{font-weight:800;font-size:20px;text-decoration:none;color:#fff;letter-spacing:.3px}
 header.top .brand:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-right:8px}
-header.top .brand .muted{color:#9fb3bd}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 nav a{padding:7px 14px;border-radius:999px;text-decoration:none;color:#fff;font-size:14px;background:rgba(255,255,255,.1)}
 nav a:hover,nav a[aria-current="page"]{background:var(--accent)}
@@ -77,20 +76,20 @@ footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
 <body>
 <div class="banner">Studieprojekt (EK) – prototype med fiktive data. Ikke tilknyttet VEO.</div>
 <header class="top">
-<a class="brand" href="#home">Repair Hub <span class="muted">(arbejdstitel)</span></a>
+<a class="brand" href="#home">Repair Hub</a>
 <nav aria-label="Visninger">
 <a href="#k1">Kunde (Maria)</a>
 <a href="#s1">Support (Jonas)</a>
 <a href="#v1">Værksted</a>
 <a href="#sammenlign">Før / efter</a>
 </nav>
-<label class="kr-toggle"><input type="checkbox" id="krToggle"> Vis krav (US/NF)</label>
+<label class="kr-toggle" title="Viser små mærkater (US01, NF01 …), der peger på de krav, hver del af skærmen opfylder"><input type="checkbox" id="krToggle"> Vis kravnumre</label>
 </header>
 <main>
 
 <section class="screen" id="home">
 <h1>Repair Hub – én fælles repair-sag</h1>
-<p>Lo-fi prototype til eksamensopgaven om processen "Camera Repair &amp; Replace". I dag venter kunden 10-15 dage på et virkende kamera, selvom selve reparationen tager 1-5 dage. I Repair Hub ser kunden, supporten og værkstedet den samme sag med samme sags-id, hver i sin visning.</p>
+<p>Lo-fi prototype til eksamensopgaven om processen "Camera Repair &amp; Replace". I dag venter kunden 10–15 dage på et virkende kamera, selvom selve reparationen tager 1–5 dage. I Repair Hub ser kunden, supporten og værkstedet den samme sag med samme sags-id, hver i sin visning.</p>
 <div class="grid">
 <div class="card"><span class="role">KUNDE</span><h2>Maria, FC Eksempel U13</h2><p class="muted">Følger sin sag, ser status, forventet retur, økonomi og levering hver for sig.</p><a class="btn primary" href="#k1">Åbn kundevisning</a></div>
 <div class="card"><span class="role">KUNDESUPPORT</span><h2>Jonas</h2><p class="muted">Ser alle sager, ansvarlig rolle og næste handling på ét sted.</p><a class="btn primary" href="#s1">Åbn supportvisning</a></div>
@@ -183,11 +182,11 @@ footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
 <!-- SAMMENLIGN -->
 <section class="screen" id="sammenlign">
 <h1>I dag vs. Repair Hub</h1>
-<p class="muted">Illustration med eksempeltal fra casen: 10-15 dage i dag, hvor selve reparationen kun tager 1-5 dage.</p>
+<p class="muted">Illustration med eksempeltal fra casen: 10–15 dage i dag, hvor selve reparationen kun tager 1–5 dage.</p>
 <div class="card">
 <h2>I dag (manuelle trin og overleveringer)</h2>
 <div class="bar"><span style="width:20%;background:#78909c">Support</span><span style="width:20%;background:#78909c">Skift mellem systemer</span><span style="width:20%;background:#78909c">Fragt</span><span style="width:20%;background:#1fa463">Reparation</span><span style="width:20%;background:#78909c">Fakturering/retur</span></div>
-<p class="muted">Cirka 10-15 dage</p>
+<p class="muted">Cirka 10–15 dage</p>
 </div>
 <div class="card">
 <h2>Med Repair Hub (én fælles sag)</h2>
@@ -200,7 +199,7 @@ footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
 <!-- KRAV -->
 <section class="screen" id="krav">
 <h1>Krav bag skærmene</h1>
-<p class="muted">Slå "Vis krav" til øverst for at se markørerne på skærmene. Teksterne er kort sammenfattet efter storyboardet (Bilag H, tabel H.17).</p>
+<p class="muted">Slå "Vis kravnumre" til øverst for at se markørerne på skærmene. Teksterne er kort sammenfattet efter storyboardet (Bilag H, tabel H.17).</p>
 <div class="tbl"><table>
 <tr><th>Krav</th><th>Hvad skærmene viser</th></tr>
 <tr><td>US01–US02</td><td>Kvittering og fælles sags-id, når fejlen meldes</td></tr>
@@ -271,8 +270,8 @@ function T(c){var t=tag(c);return '<span class="tag '+t[0]+'">'+esc(t[1])+'</spa
 function eta(c){
  if(fin(c))return 'Afsluttet efter '+c.day+' dage (eksempel)';
  if(c.dev||unk(c))return 'Forventet retur: afventer afklaring';
- if(c.m==='sb')return ['Forventet retur: afhænger af afklaringen','Forventet retur: afhænger af, hvornår kameraet ankommer','Forventet retur: afhænger af, hvornår kameraet ankommer','Forventet retur: ca. 4 hverdage (eksempel)','Forventet retur: ca. 2 hverdage (eksempel)','Forventet levering: 1-2 hverdage (eksempel)','Leveret'][c.stage];
- return ['Afklaring i gang','Afklaring i gang','Erstatning pakkes','Erstatning forventes leveret om 1-2 hverdage (eksempel)','Returnér det defekte kamera inden 14 dage (eksempel)','Defekt kamera modtages af værkstedet'][c.stage];
+ if(c.m==='sb')return ['Forventet retur: afhænger af afklaringen','Forventet retur: afhænger af, hvornår kameraet ankommer','Forventet retur: afhænger af, hvornår kameraet ankommer','Forventet retur: ca. 4 hverdage (eksempel)','Forventet retur: ca. 2 hverdage (eksempel)','Forventet levering: 1–2 hverdage (eksempel)','Leveret'][c.stage];
+ return ['Afklaring i gang','Afklaring i gang','Erstatning pakkes','Erstatning forventes leveret om 1–2 hverdage (eksempel)','Returnér det defekte kamera inden 14 dage (eksempel)','Defekt kamera modtages af værkstedet'][c.stage];
 }
 function upd(c){return fin(c)?'Ingen flere opdateringer':'Næste opdatering senest '+((c.dev||unk(c))?'i dag kl. 16':'i morgen kl. 12')+' (eksempel)';}
 function due(c){return fin(c)?'–':'senest dag '+(c.day+2)+' (eksempel)';}
@@ -296,14 +295,17 @@ function rK3(){
  var c=C(),e=c.econ,appr=e.st==='Afventer kundens godkendelse',h='';
  var ka=acts(c,'k');
  var todo='Ingen lige nu';
+ var nx=c.next;
+ if(c.m==='sw'&&c.stage>=5)nx='Ingen – værkstedet behandler det defekte kamera internt';
+ if(c.m==='sb'&&c.stage===6)nx='Support afslutter sagen';
  if(appr)todo='Godkend pristilbuddet under "Garanti og pris"';
- else if(ka.length)todo=ka[0][0].l.replace('Jeg har ','Aflevér: ');
+ else if(ka.length)todo=ka[0][0].l;
  if(c.m==='sb'&&c.stage===2)todo='Send kameraet med fragtlabel, og tryk derefter på knappen nedenfor';
  if(c.m==='sw'&&c.stage===4)todo='Returnér det defekte kamera til værkstedet';
  h+='<h1>Sag '+c.id+' · '+M[c.m].n+'</h1><p class="muted">'+esc(c.cu)+' · Kamera-id '+esc(c.cam)+'</p>';
  h+='<div class="card"><div class="big">'+esc(tag(c)[1])+'</div>';
  if(c.dev)h+='<div class="alert"><b>Vi skal afklare noget i din sag.</b> Support kontakter dig. Du behøver ikke ringe. '+rq('US05','US06')+'</div>';
- h+='<dl class="kv"><dt>Næste skridt</dt><dd>'+esc(c.next)+'</dd><dt>Handling for dig</dt><dd>'+esc(todo)+'</dd><dt>Forventet retur</dt><dd>'+esc(eta(c))+'</dd><dt>Opdatering</dt><dd>'+upd(c)+'</dd></dl>';
+ h+='<dl class="kv"><dt>Næste skridt</dt><dd>'+esc(nx)+'</dd><dt>Handling for dig</dt><dd>'+esc(todo)+'</dd><dt>Forventet retur</dt><dd>'+esc(eta(c))+'</dd><dt>Opdatering</dt><dd>'+upd(c)+'</dd></dl>';
  ka.forEach(function(p){h+=B(esc(p[0].l),'adv',p[1],'primary');});
  h+=B('Kontakt support om sagen','contact');
  if(c.msg)h+='<p class="muted">Besked sendt til support (eksempel – intet sendes).</p>';
@@ -366,8 +368,7 @@ function rV2(){
 }
 function renderAll(){
  rK1();rK3();rS1();rS2();rV1();rV2();
- var k=$('#k4id');if(k)k.textContent=S['RH-1060']?'RH-1060':'RH-1060';
- var hash=location.hash||'#home';
+  var hash=location.hash||'#home';
  var map={k:'#k1',s:'#s1',v:'#v1'};
  Array.prototype.forEach.call(document.querySelectorAll('nav a'),function(n){
   var t=n.getAttribute('href'),on=(t===hash)||(hash.length===3&&map[hash[1]]===t)||(hash==='#sammenlign'&&t==='#sammenlign');
@@ -377,7 +378,7 @@ function renderAll(){
 function say(c,t,src,internal){c.log.push(internal?[c.day,t,src,1]:[c.day,t,src]);}
 document.addEventListener('click',function(ev){
  var t=ev.target.closest?ev.target.closest('a[data-case],button[data-act]'):null;if(!t)return;
- if(t.tagName==='A'){cur=t.getAttribute('data-case');renderAll();return;}
+ if(t.tagName==='A'){var id=t.getAttribute('data-case');if(S[id])cur=id;renderAll();return;}
  var act=t.getAttribute('data-act'),c=C(),i=+t.getAttribute('data-i');
  if(act==='reset'){init();renderAll();return;}
  if(act==='create'){
