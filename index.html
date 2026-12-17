@@ -65,8 +65,6 @@ tr:last-child td{border-bottom:0}
 .log li:last-child{border-bottom:0}
 .log b{color:#5d6f78;font-weight:600;display:inline-block;min-width:54px}
 .log i{color:#5d6f78;font-style:normal}
-.bar{display:flex;height:38px;margin:8px 0;font-size:12px;color:#fff;border-radius:10px;overflow:hidden}
-.bar span{display:flex;align-items:center;justify-content:center;border-right:1px solid #fff;text-align:center;padding:0 4px}
 .rq{display:none;font-style:normal;font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.3px}
 body.kr .rq{display:inline-block}
 footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
@@ -187,7 +185,12 @@ footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
 <p class="muted">Tal fra VEOs præsentation (2026): mediantider for send-back. Medianer kan ikke lægges sammen, og den samlede median er ca. 15 dage fra supportticket til kamera sendt.</p>
 <div class="card">
 <h2>Send-back, mediantid pr. fase</h2>
-<div class="bar"><span style="width:25%;background:#78909c">Fejlsøgning ca. 3 dage</span><span style="width:67%;background:#78909c">Forsendelse ca. 8 dage</span><span style="width:8%;background:#1fa463" title="Repair ca. 1 dag">1</span></div>
+<div class="grid">
+<div class="card"><p class="muted">Fejlsøgning</p><p class="big">ca. 3 dage</p><p class="muted">median</p></div>
+<div class="card"><p class="muted">Forsendelse</p><p class="big">ca. 8 dage</p><p class="muted">median</p></div>
+<div class="card"><p class="muted">Repair</p><p class="big">ca. 1 dag</p><p class="muted">median</p></div>
+</div>
+<p class="muted">Tallene er mediantider for hver fase og kan ikke lægges sammen. Den samlede median fra supportticket til kamera sendt er ca. 15 dage.</p>
 <p class="muted">Repair tager ca. 1 dag ved send-back og ca. 5 dage ved swap i Danmark. Fejlsøgning og forsendelse fylder mest i ventetiden.</p>
 </div>
 <div class="card">
@@ -251,15 +254,15 @@ function init(){
  S={};
  [
  {id:'RH-1042',cu:'Mikkel, FC Eksempel U13',m:'sb',stage:4,own:'Værksted',next:'Diagnose registreres',fault:'Billedet fryser under kamp',cam:'DEMO-0001',ship:'Modtaget',del:'Ikke sendt til kunden',day:4,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
-  log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[0,'Fragtlabel sendt til kunden','System'],[1,'Kamera afleveret til fragtpartner','Kunde'],[3,'Kamera modtaget','HQ Logistik']]},
+  log:[[0,'Sag oprettet','Support'],[0,'Garanti og pris afklaret','Support'],[0,'Fragtlabel sendt til kunden','Support'],[1,'Kamera afleveret til fragtpartner','Kunde'],[3,'Kamera modtaget','HQ Logistik']]},
  {id:'RH-1043',cu:'Kunde B (fiktiv)',m:'sb',stage:4,own:'Support',next:'Support afklarer afvigelsen: registrér pristilbud',fault:'Kameraet tænder ikke',cam:'DEMO-0043',ship:'Modtaget',del:'Ikke sendt til kunden',day:5,diag:1,dev:1,devNote:'Skade ikke dækket af garanti',econ:{w:'Ikke dækket (skade)',p:450,st:'Afventer afklaring'},
-  log:[[0,'Sag oprettet','Kunde'],[1,'Garanti afklares ved diagnose','Support'],[3,'Kamera modtaget','HQ Logistik'],[5,'Diagnose registreret: skade, ikke garantidækket','Værksted',1],[5,'Afvigelse markeret – ansvar flyttet til support','Værksted',1],[5,'Vi afklarer noget i din sag','Support']]},
+  log:[[0,'Sag oprettet','Support'],[1,'Garanti afklares ved diagnose','Support'],[3,'Kamera modtaget','HQ Logistik'],[5,'Diagnose registreret: skade, ikke garantidækket','Værksted',1],[5,'Afvigelse markeret – ansvar flyttet til support','Værksted',1],[5,'Vi afklarer noget i din sag','Support']]},
  {id:'RH-1044',cu:'Kunde C (fiktiv)',m:'sb',stage:5,own:'Support',next:'Support afklarer leveringsstatus med fragtpartner',fault:'Lyden mangler',cam:'DEMO-0044',ship:'Modtaget',del:'Ukendt: leveringsdata mangler',day:9,diag:1,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
-  log:[[0,'Sag oprettet','Kunde'],[1,'Garanti og pris afklaret','Support'],[3,'Kamera modtaget','HQ Logistik'],[8,'Repareret og sendt retur','Værksted / HQ Logistik'],[9,'Ingen leveringshændelse modtaget fra fragtpartner','System',1],[9,'Vi undersøger din leveringsstatus','Support']]},
+  log:[[0,'Sag oprettet','Support'],[1,'Garanti og pris afklaret','Support'],[3,'Kamera modtaget','HQ Logistik'],[8,'Repareret og sendt retur','Værksted / HQ Logistik'],[9,'Ingen leveringshændelse modtaget fra fragtpartner','System',1],[9,'Vi undersøger din leveringsstatus','Support']]},
  {id:'RH-1050',cu:'Mikkel, FC Eksempel U13',m:'sd',stage:5,own:'Support',next:'Afventer levering hos kunden',fault:'Kameraet tænder ikke',cam:'DEMO-0050',ship:'Modtaget',del:'Afsendt',day:6,ii:1,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
-  log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[2,'Kamera afleveret til fragtpartner','Kunde'],[4,'Kamera modtaget','HQ Logistik'],[5,'Erstatningskamera sendt til kunden','HQ Logistik'],[5,'Defekt kamera inspiceres','Værksted',1]]},
+  log:[[0,'Sag oprettet','Support'],[0,'Garanti og pris afklaret','Support'],[2,'Kamera afleveret til fragtpartner','Kunde'],[4,'Kamera modtaget','HQ Logistik'],[5,'Erstatningskamera sendt til kunden','HQ Logistik'],[5,'Defekt kamera inspiceres','Værksted',1]]},
  {id:'RH-1051',cu:'Kunde D (fiktiv, USA)',m:'su',stage:4,own:'US-lager',next:'Erstatningskameraet gøres klar',fault:'Kameraet tænder ikke',cam:'DEMO-0051',ship:'Modtaget',del:'Ikke sendt til kunden',day:3,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
-  log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[2,'Kamera afleveret til fragtpartner','Kunde'],[3,'Kamera modtaget','US-lager']]}
+  log:[[0,'Sag oprettet','Support'],[0,'Garanti og pris afklaret','Support'],[2,'Kamera afleveret til fragtpartner','Kunde'],[3,'Kamera modtaget','US-lager']]}
  ].forEach(function(o){S[o.id]=mk(o);});
  cur='RH-1042';
 }
