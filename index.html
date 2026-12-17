@@ -201,7 +201,7 @@ footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
 <!-- KRAV -->
 <section class="screen" id="krav">
 <h1>Krav bag skærmene</h1>
-<p class="muted">Slå "Vis kravnumre" til øverst for at se markørerne på skærmene. Teksterne er kort sammenfattet fra user stories og non-funktionelle krav i bilagsdokumentet (kapitel 9.8–9.9). Prototypen viser kun R1 (MVP). US09–US13 hører til R2 og R3 og er ikke med.</p>
+<p class="muted">Slå "Vis kravnumre" til øverst for at se markørerne på skærmene. Teksterne er kort sammenfattet fra user stories og non-funktionelle krav i bilagsdokumentet (kapitel 9.8–9.9). Prototypen viser kun R1 (MVP). US09–US13 hører til R2 og R3 og er ikke med. Annes behov (pris før indsendelse og automatisk justering af abonnement) er heller ikke med i R1.</p>
 <div class="tbl"><table>
 <tr><th>Krav</th><th>Hvad skærmene viser</th></tr>
 <tr><td>US01</td><td>Kunden eller support opretter én fælles repair-sag med sags-id, kamera-id og fejlbeskrivelse</td></tr>
@@ -324,7 +324,7 @@ function rK3(){
  var pend=/Tilbud registreret/.test(e.st);
  h+='<div class="grid"><div class="card"><h2>Garanti og pris '+rq('US03')+'</h2><dl class="kv"><dt>Garanti</dt><dd>'+esc(e.w)+'</dd><dt>Pris</dt><dd>'+(e.p?e.p+' kr (eksempel)':'0 kr')+'</dd><dt>Status</dt><dd>'+esc(e.st)+'</dd></dl>';
  if(pend)h+='<p class="muted">Support har registreret et tilbud og kontakter dig for dit svar.</p>';
- h+='</div><div class="card"><h2>Økonomi '+rq('US08')+'</h2><dl class="kv"><dt>Økonomisk afklaring</dt><dd>'+((e.st==='Afklaret'||e.st==='Accepteret af kunden')?'Afklaret':'Åben')+'</dd></dl><p class="muted">Vises adskilt fra forsendelse og levering.</p></div></div>';
+ h+='</div><div class="card"><h2>Økonomi '+rq('US08')+'</h2><dl class="kv"><dt>Økonomisk afklaring</dt><dd>'+((e.st==='Afklaret'||e.st==='Accepteret af kunden')?'Afklaret':'Åben')+'</dd></dl><p class="muted">Vises adskilt fra forsendelse og levering. Pris før indsendelse og automatisk justering af abonnement er ikke med i R1.</p></div></div>';
  h+='<div class="grid" style="margin-top:14px"><div class="card"><h2>Forsendelse '+rq('US04')+'</h2><dl class="kv"><dt>Dit kamera</dt><dd>'+esc(c.ship)+'</dd></dl></div>';
  h+='<div class="card"><h2>Levering til dig '+rq('US07')+'</h2><dl class="kv"><dt>Fragt</dt><dd>'+esc(c.del)+'</dd></dl></div></div>';
  h+='<div class="card"><h2>Dit forløb</h2>'+tl(c)+(sw(c)?'<p class="muted">Dit defekte kamera behandles internt hos os. Det påvirker ikke din sag.</p>':'')+'</div>';
