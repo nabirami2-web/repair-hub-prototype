@@ -202,8 +202,8 @@ footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
 <!-- KRAV -->
 <section class="screen" id="krav">
 <h1>Krav bag skærmene</h1>
-<p class="muted">Slå "Vis kravnumre" til øverst for at se markørerne på skærmene. Teksterne er kort sammenfattet fra user stories og non-funktionelle krav i bilagsdokumentet (kapitel 9.8–9.9). Prototypen viser R1 (MVP, US01–US08). US09–US15 hører til R2 og R3 og er ikke med, bortset fra to markerede forhåndsvisninger: kundens egen oprettelse af sagen (US14, R2) og fragtlabelen på kvitteringen (US10, R3). Annes behov (pris før indsendelse og automatisk justering af abonnement) er heller ikke med i R1. Mikkels ønske om hurtigt at få et erstatningskamera dækkes kun ved swap (RH-1050). Ved send-back viser prototypen status og forventet retur.</p>
-<div class="note">Logistik har ikke en egen visning i prototypen. Værkstedet (eller US-lageret) registrerer modtagelse og afsendelse, og support registrerer levering ud fra fragtdata. I to-be-modellen (Bilag G og H) er det HQ Logistik, der tager sig af det.</div>
+<p class="muted">Slå "Vis kravnumre" til øverst for at se markørerne på skærmene. Teksterne er kort sammenfattet fra user stories og non-funktionelle krav i bilagsdokumentet (kapitel 9.8–9.9). Prototypen viser R1 (MVP, US01–US08). US09–US15 hører til R2 og R3 og er ikke med, bortset fra to markerede forhåndsvisninger: kundens egen oprettelse af sagen (US14, R2) og fragtlabelen på kvitteringen (US10, R3). Annes behov (pris før indsendelse og automatisk justering af abonnement) er heller ikke med i R1. Mikkels ønske om hurtigt at få et erstatningskamera dækkes kun ved swap (RH-1050). Ved send-back viser prototypen status og forventet levering.</p>
+<div class="note">Logistik har ikke en egen visning i prototypen. Værkstedsvisningen samler værkstedets og HQ Logistiks handlinger (modtagelse, afsendelse og retur), men hændelsesloggen viser HQ Logistik som kilde, som i Bilag G og H. Support registrerer levering ud fra fragtdata.</div>
 <div class="tbl"><table>
 <tr><th>Krav</th><th>Hvad skærmene viser</th></tr>
 <tr><td>US01</td><td>Support opretter én fælles repair-sag med sags-id, kamera-id og fejlbeskrivelse</td></tr>
@@ -233,11 +233,11 @@ footer{text-align:center;color:#5d6f78;font-size:12px;padding:24px}
 (function(){
 'use strict';
 var STEPS=['Sag oprettet','Afklaring: garanti og pris','Kamera sendt af dig','Kamera modtaget','Behandling','Sendt til dig','Leveret hos dig'];
-var CUST=['Sag oprettet','Afklaring i gang','Afventer dit kamera','Kamera afleveret','Under behandling','Sendt til dig','Leveret','Afsluttet'];
+var CUST=['Sag oprettet','Afklaring i gang','Afventer dit kamera','Kamera afleveret','Kamera modtaget','Sendt til dig','Leveret','Afsluttet'];
 var MODEL={
- sb:{n:'Send-back',v:'Værksted',s4:'Diagnose og reparation'},
- sd:{n:'Swap i Danmark',v:'Værksted',s4:'Erstatningskamera gøres klar'},
- su:{n:'US swap',v:'US-lager',s4:'Erstatningskamera gøres klar'}
+ sb:{n:'Send-back',v:'Værksted',lg:'HQ Logistik',s4:'Diagnose og reparation'},
+ sd:{n:'Swap i Danmark',v:'Værksted',lg:'HQ Logistik',s4:'Erstatningskamera gøres klar'},
+ su:{n:'US swap',v:'US-lager',lg:'US-lager',s4:'Erstatningskamera gøres klar'}
 };
 var INT={
  sd:['Defekt kamera inspiceres','Diagnose registreret','Repareret til refurb-lager eller kasseret'],
@@ -251,13 +251,13 @@ function init(){
  S={};
  [
  {id:'RH-1042',cu:'Mikkel, FC Eksempel U13',m:'sb',stage:4,own:'Værksted',next:'Diagnose registreres',fault:'Billedet fryser under kamp',cam:'DEMO-0001',ship:'Modtaget',del:'Ikke sendt til kunden',day:4,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
-  log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[0,'Fragtlabel sendt til kunden','System'],[1,'Kamera afleveret til fragtpartner','Kunde'],[3,'Kamera modtaget','Værksted']]},
+  log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[0,'Fragtlabel sendt til kunden','System'],[1,'Kamera afleveret til fragtpartner','Kunde'],[3,'Kamera modtaget','HQ Logistik']]},
  {id:'RH-1043',cu:'Kunde B (fiktiv)',m:'sb',stage:4,own:'Support',next:'Support afklarer afvigelsen: registrér pristilbud',fault:'Kameraet tænder ikke',cam:'DEMO-0043',ship:'Modtaget',del:'Ikke sendt til kunden',day:5,diag:1,dev:1,devNote:'Skade ikke dækket af garanti',econ:{w:'Ikke dækket (skade)',p:450,st:'Afventer afklaring'},
-  log:[[0,'Sag oprettet','Kunde'],[1,'Garanti afklares ved diagnose','Support'],[3,'Kamera modtaget','Værksted'],[5,'Diagnose registreret: skade, ikke garantidækket','Værksted',1],[5,'Afvigelse markeret – ansvar flyttet til support','Værksted',1],[5,'Vi afklarer noget i din sag','Support']]},
+  log:[[0,'Sag oprettet','Kunde'],[1,'Garanti afklares ved diagnose','Support'],[3,'Kamera modtaget','HQ Logistik'],[5,'Diagnose registreret: skade, ikke garantidækket','Værksted',1],[5,'Afvigelse markeret – ansvar flyttet til support','Værksted',1],[5,'Vi afklarer noget i din sag','Support']]},
  {id:'RH-1044',cu:'Kunde C (fiktiv)',m:'sb',stage:5,own:'Support',next:'Support afklarer leveringsstatus med fragtpartner',fault:'Lyden mangler',cam:'DEMO-0044',ship:'Modtaget',del:'Ukendt: leveringsdata mangler',day:9,diag:1,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
-  log:[[0,'Sag oprettet','Kunde'],[1,'Garanti og pris afklaret','Support'],[3,'Kamera modtaget','Værksted'],[8,'Repareret og sendt retur','Værksted'],[9,'Ingen leveringshændelse modtaget fra fragtpartner','System']]},
+  log:[[0,'Sag oprettet','Kunde'],[1,'Garanti og pris afklaret','Support'],[3,'Kamera modtaget','HQ Logistik'],[8,'Repareret og sendt retur','Værksted / HQ Logistik'],[9,'Ingen leveringshændelse modtaget fra fragtpartner','System',1],[9,'Vi undersøger din leveringsstatus','Support']]},
  {id:'RH-1050',cu:'Mikkel, FC Eksempel U13',m:'sd',stage:5,own:'Support',next:'Afventer levering hos kunden',fault:'Kameraet tænder ikke',cam:'DEMO-0050',ship:'Modtaget',del:'Afsendt',day:6,ii:1,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
-  log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[2,'Kamera afleveret til fragtpartner','Kunde'],[4,'Kamera modtaget','Værksted'],[5,'Erstatningskamera sendt til kunden','Værksted'],[5,'Defekt kamera inspiceres','Værksted',1]]},
+  log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[2,'Kamera afleveret til fragtpartner','Kunde'],[4,'Kamera modtaget','HQ Logistik'],[5,'Erstatningskamera sendt til kunden','HQ Logistik'],[5,'Defekt kamera inspiceres','Værksted',1]]},
  {id:'RH-1051',cu:'Kunde D (fiktiv, USA)',m:'su',stage:4,own:'US-lager',next:'Erstatningskameraet gøres klar',fault:'Kameraet tænder ikke',cam:'DEMO-0051',ship:'Modtaget',del:'Ikke sendt til kunden',day:3,econ:{w:'Dækket af garanti',p:0,st:'Afklaret'},
   log:[[0,'Sag oprettet','Kunde'],[0,'Garanti og pris afklaret','Support'],[2,'Kamera afleveret til fragtpartner','Kunde'],[3,'Kamera modtaget','US-lager']]}
  ].forEach(function(o){S[o.id]=mk(o);});
@@ -290,13 +290,13 @@ function logHtml(c,all){
  return '<ul class="log">'+c.log.filter(function(e){return all||!e[3];}).map(function(e){return '<li><b>dag '+e[0]+'</b>'+esc(e[1])+' <i>· '+esc(e[2])+'</i></li>';}).join('')+'</ul>';
 }
 function A(c){
- var X=[],v=MODEL[c.m].v,s=sw(c);
+ var X=[],v=MODEL[c.m].v,lg=MODEL[c.m].lg,s=sw(c);
  if(c.stage===1&&c.econ.st==='Afventer afklaring'&&!c.econ.p)X.push({w:'s',l:'Bekræft garanti og pris (eksempel: dækket)',to:2,log:'Garanti og pris bekræftet',src:'Support',econ:1,own:'Kunde',next:'Afventer at kunden sender kameraet'});
- if(c.stage===2)X.push({w:'k',l:'Jeg har afleveret kameraet til fragtpartneren',to:3,log:'Kamera afleveret til fragtpartner',src:'Kunde',ship:'Afsendt af dig',own:v,next:'Modtagelsen registreres'});
- if(c.stage===3)X.push({w:'v',l:'Registrér modtagelse',to:4,log:'Kamera modtaget',src:v,ship:'Modtaget',own:v,next:s?'Erstatningskameraet gøres klar':'Diagnose registreres'});
+ if(c.stage===2)X.push({w:'k',l:'Jeg har afleveret kameraet til fragtpartneren',to:3,log:'Kamera afleveret til fragtpartner',src:'Kunde',ship:'Afsendt af dig',own:lg,next:'Modtagelsen registreres'});
+ if(c.stage===3)X.push({w:'v',l:'Registrér modtagelse',to:4,log:'Kamera modtaget',src:lg,ship:'Modtaget',own:v,next:s?'Erstatningskameraet gøres klar':'Diagnose registreres'});
  if(c.stage===4){
-  if(!s)X.push({w:'v',l:'Markér repareret og send retur',to:5,log:'Repareret og sendt retur',src:v,del:'Afsendt',own:'Support',next:'Afventer levering hos kunden',needDiag:1,blockDev:1});
-  else X.push({w:'v',l:'Send erstatningskamera',to:5,log:'Erstatningskamera sendt til kunden',src:v,del:'Afsendt',own:'Support',next:'Afventer levering hos kunden'});
+  if(!s)X.push({w:'v',l:'Markér repareret og send retur',to:5,log:'Repareret og sendt retur',src:v+' / '+lg,del:'Afsendt',own:'Support',next:'Afventer levering hos kunden',needDiag:1,blockDev:1});
+  else X.push({w:'v',l:'Send erstatningskamera',to:5,log:'Erstatningskamera sendt til kunden',src:lg,del:'Afsendt',own:'Support',next:'Afventer levering hos kunden'});
  }
  if(c.stage===5)X.push({w:'s',l:'Registrér levering hos kunden',to:6,log:'Levering registreret',src:'Fragtdata',del:'Leveret',own:'Support',next:'Afslut sagen for kunden',blockUnk:1});
  if(c.stage===6)X.push({w:'s',l:'Afslut sag for kunden',to:7,log:'Sag afsluttet for kunden',src:'Support',own:'–',next:'Ingen'});
@@ -306,7 +306,7 @@ function acts(c,w){return A(c).map(function(a,i){return [a,i];}).filter(function
 
 function rK1(){
  $('#k1c').innerHTML=Object.keys(S).map(function(k){return S[k];}).filter(function(c){return c.cu.indexOf('Mikkel')===0;}).map(function(c){
-  return '<div class="card"><h2>Sag '+c.id+'</h2><p>'+T(c)+' · Forventet retur: '+esc(eta(c))+'</p><p class="muted">Status siden dag '+c.since+'</p>'+L('Se sagens forløb','k3',c.id,'primary')+'</div>';
+  return '<div class="card"><h2>Sag '+c.id+'</h2><p>'+T(c)+' · Forventet levering: '+esc(eta(c))+'</p><p class="muted">Status siden dag '+c.since+'</p>'+L('Se sagens forløb','k3',c.id,'primary')+'</div>';
  }).join('');
 }
 function rK3(){
@@ -314,18 +314,20 @@ function rK3(){
  if(c.stage===2)todo='Send kameraet med fragtlabel, og tryk derefter på knappen nedenfor';
  var nx=c.next;
  if(c.stage>=5)nx=fin(c)?'Ingen':(c.stage===6?'Sagen afsluttes':'Afventer levering hos dig');
- if(c.stage===4)nx=sw(c)?'Erstatningskameraet gøres klar':'Kameraet undersøges';
+ if(c.stage===4)nx=sw(c)?'Erstatningskameraet gøres klar':'Værkstedet undersøger kameraet';
  if(c.stage===3)nx='Modtagelsen registreres';
  if(c.dev||unk(c))nx='Support afklarer og kontakter dig';
  h+='<h1>Sag '+c.id+'</h1><p class="muted">'+esc(c.cu)+' · Kamera-id '+esc(c.cam)+' · Oprettet dag 0 '+rq('US01')+'</p>';
  h+='<div class="card"><div class="big">'+esc(tag(c)[1])+rq('US02','NF06')+'</div><p class="muted">Status siden dag '+c.since+'</p>';
  if(c.dev)h+='<div class="alert"><b>Vi skal afklare noget i din sag.</b> Support kontakter dig. Du behøver ikke ringe. '+rq('US06')+'</div>';
  if(unk(c))h+='<div class="alert"><b>Vi kender ikke leveringsstatus lige nu.</b> Support undersøger det. Vi gætter ikke på en dato. '+rq('US02','NF04')+'</div>';
- h+='<dl class="kv"><dt>Næste skridt</dt><dd>'+esc(nx)+'</dd><dt>Handling for dig</dt><dd>'+esc(todo)+'</dd><dt>Forventet retur</dt><dd>'+esc(eta(c))+'</dd></dl>';
+ h+='<dl class="kv"><dt>Næste skridt</dt><dd>'+esc(nx)+'</dd><dt>Handling for dig</dt><dd>'+esc(todo)+'</dd><dt>Forventet levering</dt><dd>'+esc(eta(c))+'</dd></dl>';
  ka.forEach(function(p){h+=B(esc(p[0].l),'adv',p[1],'primary');});
  h+=B('Kontakt support om sagen','contact');
  if(c.msg)h+='<p class="muted">Besked sendt til support (eksempel – intet sendes).</p>';
  h+='</div>';
+var vis=c.log.filter(function(x){return !x[3];}),lm=vis[vis.length-1];
+if(lm)h+='<div class="note"><b>Seneste besked til dig</b> (eksempel – intet sendes) '+rq('US06')+'<br>'+esc(lm[1])+' <i>· dag '+lm[0]+'</i></div>';
  var pend=/Tilbud registreret/.test(e.st);
  h+='<div class="grid"><div class="card"><h2>Garanti og pris '+rq('US03')+'</h2><dl class="kv"><dt>Garanti</dt><dd>'+esc(e.w)+'</dd><dt>Pris</dt><dd>'+(e.p?e.p+' kr (eksempel)':'0 kr')+'</dd><dt>Status</dt><dd>'+esc(e.st)+'</dd></dl>';
  if(pend)h+='<p class="muted">Support har registreret et tilbud og kontakter dig for dit svar.</p>';
@@ -368,7 +370,7 @@ function rV1(){
 }
 function rV2(){
  var c=C(),e=c.econ,h='',a='',s=sw(c),v=MODEL[c.m].v;
- h+='<h1>Sag '+c.id+' – '+(s?'swap':'reparation')+'</h1><p class="muted">Rolle: '+v+' · Repair-model: '+MODEL[c.m].n+' '+rq('NF01')+'</p>';
+ h+='<h1>Sag '+c.id+' – '+(s?'swap':'reparation')+'</h1><p class="muted">Rolle: '+(c.m==='su'?v:v+' / '+MODEL[c.m].lg)+' · Repair-model: '+MODEL[c.m].n+' '+rq('NF01')+'</p>';
  h+='<div class="next"><p><b>Næste handling</b>'+esc(c.next)+'</p><p><b>Ansvarlig rolle</b>'+esc(c.own)+' '+rq('NF03')+'</p></div>';
  acts(c,'v').forEach(function(p){var x=p[0];a+=B(esc(x.l),'adv',p[1],'primary',(x.needDiag&&!c.diag)||(x.blockDev&&c.dev));});
  if(!s&&c.stage===4){
